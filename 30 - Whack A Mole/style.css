@@ -67,3 +67,49 @@ h1 {
 .hole.up .mole {
   top: 0;
 }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.8rem 1.4rem;
+  background: #000;
+  color: #ffc600;
+  font-family: sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.4rem;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+#main-content:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}
+
+.demo-status:empty {
+  display: none;
+}
+
+.demo-status {
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 1.6rem;
+  margin: 0.8rem auto 0;
+  color: #000;
+}
