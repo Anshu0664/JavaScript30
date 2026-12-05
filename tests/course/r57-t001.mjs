@@ -101,6 +101,14 @@ async function run() {
           holeCount: document.querySelectorAll('.hole').length,
           moleCount: moles.length,
           moleTabIndices: moles.map((m) => m.tabIndex),
+          positiveTabIndexElements: Array.from(document.querySelectorAll('[tabindex]'))
+            .filter((el) => el.tabIndex > 0)
+            .map((el) => ({
+              tagName: el.tagName,
+              id: el.id,
+              className: el.className,
+              tabIndex: el.tabIndex,
+            })),
           htmlBg: htmlStyle.backgroundColor,
           gameDisplay: gameStyle?.display,
           gameFlexWrap: gameStyle?.flexWrap,
@@ -124,6 +132,11 @@ async function run() {
         structure.moleTabIndices,
         [-1, -1, -1, -1, -1, -1],
         'Expected moles to remain non-focusable in static starter demo'
+      );
+      assert.deepEqual(
+        structure.positiveTabIndexElements,
+        [],
+        'Expected no elements with positive tabindex'
       );
       assert.equal(structure.htmlBg, 'rgb(255, 198, 0)', 'Expected original #ffc600 background');
       assert.equal(structure.gameDisplay, 'flex', 'Expected .game display: flex');
