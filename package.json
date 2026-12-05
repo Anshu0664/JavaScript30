@@ -1,0 +1,7 @@
+{
+  "name": "javascript30-r57-t002",
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
