@@ -1,7 +1,7 @@
 {
   "name": "javascript30",
   "version": "1.0.0",
-  "description": "![](https://javascript30.com/images/JS3-social-share.png)",
+  "description": "Starter Files + Completed solutions for the JavaScript 30 Day Challenge.",
   "main": "index.js",
   "directories": {
     "test": "tests"
