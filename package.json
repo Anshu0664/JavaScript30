@@ -1,0 +1,27 @@
+{
+  "name": "javascript30",
+  "version": "1.0.0",
+  "description": "Starter Files + Completed solutions for the JavaScript 30 Day Challenge.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/course/r57-t001.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anshu0664/JavaScript30.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Anshu0664/JavaScript30/issues"
+  },
+  "homepage": "https://github.com/Anshu0664/JavaScript30#readme",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
