@@ -1,4 +1,4 @@
-nano work/R57-T001/report.mdnano work/R57-T001/report.mdnano work/R57-T001/report.mdnano work/R57-T001/report.md# R57-T001 Report: Keyboard Accessibility Testing for `30 - Whack A Mole/index-START.html`
+# R57-T001 Report: Keyboard Accessibility Testing for `30 - Whack A Mole/index-START.html`
 
 ## Tool Versions & Environment
 
@@ -7,15 +7,24 @@ Checked on 2026-12-04:
 - **npm:** `11.21.3` (`/usr/local/bin/npm`)
 - **Playwright:** `1.65.2` (headless Chromium)
 
-## Baseline Observations (Before Changes — Static Inspection Only)
+## Baseline Observations (Before Changes — Original `master` in Chrome)
 
-*Note: No automated browser test was executed against the unmodified starter files; the baseline below was established by inspecting `30 - Whack A Mole/index-START.html` and `30 - Whack A Mole/style.css`.*
+The unmodified `master` version was served locally from `/tmp/JavaScript30-baseline` using `python3 -m http.server 8001` and tested manually in Chrome on 2026-12-05.
+
+| Input / Action | Expected accessible behavior | Actual baseline observation |
+|---|---|---|
+| Press `Tab` once after refreshing | Keyboard focus should move to the Start button and be visible | Start button received focus; a blue outline appeared around it |
+| Press `Tab` a second time | Focus should move to the next focusable page element, if one exists | Focus moved to the browser address bar; no second focusable page element was observed |
+| Check focus visibility | Focus indicator should be clearly visible | Blue outline was visible around the Start button |
+| Focus Start and press `Enter` | The button should activate | No visible action occurred |
+| Focus Start and press `Space` | The button should activate | No visible action occurred |
+
+**Additional baseline findings:**
 
 - **Skip link / landmarks:** No skip-to-content link and no `<main>` landmark.
-- **Tab navigation:** Only `<button onClick="startGame()">Start!</button>` was focusable. The 6 `.hole` and 6 `.mole` `<div>` elements were non-focusable (`tabIndex === -1`).
-- **Focus visibility:** `style.css` defined no `:focus` or `:focus-visible` rules, leaving `Start!` with only the browser default outline against `#ffc600`.
-- **Start button activation (`Enter` / `Space`):** `startGame()` was not defined in the inline `<script>`, so activating `Start!` would throw `ReferenceError: startGame is not defined`.
-- **Game state:** Incomplete static starter demo; `.mole` elements are hidden at `top: 100%` inside `.hole { overflow: hidden; }` and never pop up.
+- **Game state:** Incomplete static starter demo; the original page did not visibly start the game when the Start button was activated.
+- **Console:** JavaScript console errors were not checked during this manual baseline test.
+- **Browser version:** Not recorded.
 
 ## Changes Made
 
