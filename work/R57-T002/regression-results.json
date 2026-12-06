@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-05T11:41:37.022Z",
+  "timestamp": "2026-12-06T17:14:37.202Z",
   "versions": {
     "node": "v26.14.0",
     "npm": "11.21.3",
@@ -8,7 +8,7 @@
   },
   "baselineReference": "work/R57-T002/baseline/baseline-results.json",
   "serverPreflight": {
-    "url": "http://127.0.0.1:53445/07%20-%20Array%20Cardio%20Day%202/index-START.html",
+    "url": "http://127.0.0.1:54419/07%20-%20Array%20Cardio%20Day%202/index-START.html",
     "statusCode": 200,
     "contentType": "text/html; charset=utf-8",
     "bodyBytes": 1179
@@ -19,9 +19,10 @@
         "width": 360,
         "height": 800
       },
-      "url": "http://127.0.0.1:53445/07%20-%20Array%20Cardio%20Day%202/index-START.html",
+      "url": "http://127.0.0.1:54419/07%20-%20Array%20Cardio%20Day%202/index-START.html",
       "screenshotPath": "/Users/anshuyadav/JavaScript30-R57-T002/work/R57-T002/regression-360x800.png",
       "expected": {
+        "clientWidth": 360,
         "maxScrollWidth": 360,
         "horizontalOverflow": false,
         "anyVisibleElementExtendsBeyondViewportHorizontally": false,
@@ -123,9 +124,10 @@
         "width": 1280,
         "height": 800
       },
-      "url": "http://127.0.0.1:53445/07%20-%20Array%20Cardio%20Day%202/index-START.html",
+      "url": "http://127.0.0.1:54419/07%20-%20Array%20Cardio%20Day%202/index-START.html",
       "screenshotPath": "/Users/anshuyadav/JavaScript30-R57-T002/work/R57-T002/regression-1280x800.png",
       "expected": {
+        "clientWidth": 1280,
         "maxScrollWidth": 1280,
         "horizontalOverflow": false,
         "anyVisibleElementExtendsBeyondViewportHorizontally": false,

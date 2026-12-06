@@ -20,6 +20,13 @@ const VIEWPORTS = [
   { width: 1280, height: 800 },
 ];
 
+const EXPECTED_PARAGRAPH_TEXT = 'Psst: have a look at the JavaScript Console 💁';
+const EXPECTED_VISIBLE_CONTENT_ORDER = [
+  { tag: 'p', text: 'Psst: have a look at the JavaScript Console 💁' },
+  { tag: 'em', text: 'Psst: have a look at the JavaScript Console' },
+];
+const EXPECTED_INTERACTIVE_CONTROL_COUNT = 0;
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -89,7 +96,7 @@ function checkServerResponse(url) {
   });
 }
 
-async function runViewportCheck(browser, baseUrl, viewport, baselineEntry) {
+async function runViewportCheck(browser, baseUrl, viewport) {
   const vpLabel = `${viewport.width}x${viewport.height}`;
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
@@ -198,26 +205,21 @@ async function runViewportCheck(browser, baseUrl, viewport, baselineEntry) {
     const screenshotPath = path.join(WORK_DIR, `regression-${vpLabel}.png`);
     await page.screenshot({ path: screenshotPath, fullPage: true });
 
-    const baselineObserved = baselineEntry.observed;
-    const expectedVisibleSequence = baselineObserved.visibleElements.map((el) => ({
-      tag: el.tag,
-      text: el.text,
-    }));
     const actualVisibleSequence = actual.visibleElements.map((el) => ({
       tag: el.tag,
       text: el.text,
     }));
-    const expectedParagraph = expectedVisibleSequence.find((el) => el.tag === 'p');
     const actualParagraph = actualVisibleSequence.find((el) => el.tag === 'p');
 
     const expected = {
-      maxScrollWidth: baselineObserved.clientWidth,
+      clientWidth: viewport.width,
+      maxScrollWidth: viewport.width,
       horizontalOverflow: false,
       anyVisibleElementExtendsBeyondViewportHorizontally: false,
       clippedElementCount: 0,
-      paragraphVisibleText: expectedParagraph ? expectedParagraph.text : null,
-      visibleContentOrder: expectedVisibleSequence,
-      interactiveControlCount: baselineObserved.interactiveControlCount,
+      paragraphVisibleText: EXPECTED_PARAGRAPH_TEXT,
+      visibleContentOrder: EXPECTED_VISIBLE_CONTENT_ORDER,
+      interactiveControlCount: EXPECTED_INTERACTIVE_CONTROL_COUNT,
       pageErrorCount: 0,
       consoleErrorCount: 0,
     };
@@ -240,13 +242,13 @@ async function runViewportCheck(browser, baseUrl, viewport, baselineEntry) {
     try {
       assert.equal(
         actual.clientWidth,
-        expected.maxScrollWidth,
-        `[${vpLabel}] Viewport clientWidth mismatch: expected ${expected.maxScrollWidth} (from baseline), got ${actual.clientWidth}`
+        viewport.width,
+        `[${vpLabel}] Viewport clientWidth mismatch: expected ${viewport.width}, got ${actual.clientWidth}`
       );
 
       assert.ok(
-        actual.scrollWidth <= expected.maxScrollWidth,
-        `[${vpLabel}] Horizontal overflow detected: document.documentElement.scrollWidth (${actual.scrollWidth}) > baseline maxScrollWidth (${expected.maxScrollWidth})`
+        actual.scrollWidth <= viewport.width,
+        `[${vpLabel}] Horizontal overflow detected: document.documentElement.scrollWidth (${actual.scrollWidth}) > viewport.width (${viewport.width})`
       );
 
       const extendingElements = actual.visibleElements.filter(
@@ -265,20 +267,20 @@ async function runViewportCheck(browser, baseUrl, viewport, baselineEntry) {
       );
 
       assert.ok(
-        actualParagraph && actualParagraph.text === expected.paragraphVisibleText,
-        `[${vpLabel}] Expected paragraph "${expected.paragraphVisibleText}" to be visible, got ${JSON.stringify(actualParagraph)}`
+        actualParagraph && actualParagraph.text === EXPECTED_PARAGRAPH_TEXT,
+        `[${vpLabel}] Expected paragraph "${EXPECTED_PARAGRAPH_TEXT}" to be visible, got ${JSON.stringify(actualParagraph)}`
       );
 
       assert.deepEqual(
         actualVisibleSequence,
-        expectedVisibleSequence,
-        `[${vpLabel}] Visible content order mismatch: expected ${JSON.stringify(expectedVisibleSequence)}, got ${JSON.stringify(actualVisibleSequence)}`
+        EXPECTED_VISIBLE_CONTENT_ORDER,
+        `[${vpLabel}] Visible content order mismatch: expected ${JSON.stringify(EXPECTED_VISIBLE_CONTENT_ORDER)}, got ${JSON.stringify(actualVisibleSequence)}`
       );
 
       assert.equal(
         actual.interactiveControlCount,
-        expected.interactiveControlCount,
-        `[${vpLabel}] Expected ${expected.interactiveControlCount} interactive controls, found ${actual.interactiveControlCount}: ${JSON.stringify(actual.interactiveControls)}`
+        EXPECTED_INTERACTIVE_CONTROL_COUNT,
+        `[${vpLabel}] Expected ${EXPECTED_INTERACTIVE_CONTROL_COUNT} interactive controls, found ${actual.interactiveControlCount}: ${JSON.stringify(actual.interactiveControls)}`
       );
 
       assert.equal(
@@ -305,12 +307,6 @@ async function runViewportCheck(browser, baseUrl, viewport, baselineEntry) {
 }
 
 async function main() {
-  assert.ok(
-    fs.existsSync(BASELINE_PATH),
-    `Baseline evidence not found at ${BASELINE_PATH}`
-  );
-  const baseline = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'));
-
   fs.mkdirSync(WORK_DIR, { recursive: true });
   const server = await startStaticServer(ROOT_DIR);
   const port = server.address().port;
@@ -336,17 +332,7 @@ async function main() {
     chromiumVersion = browser.version();
 
     for (const vp of VIEWPORTS) {
-      const baselineEntry = baseline.results.find(
-        (entry) =>
-          entry.testInput?.viewport?.width === vp.width &&
-          entry.testInput?.viewport?.height === vp.height
-      );
-      assert.ok(
-        baselineEntry,
-        `Missing baseline entry for viewport ${vp.width}x${vp.height} in ${BASELINE_PATH}`
-      );
-
-      const { record, error } = await runViewportCheck(browser, baseUrl, vp, baselineEntry);
+      const { record, error } = await runViewportCheck(browser, baseUrl, vp);
       results.push(record);
       if (error) {
         throw error;
