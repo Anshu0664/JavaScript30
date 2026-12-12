@@ -23,6 +23,15 @@ Then open `http://localhost:8000/index-START.html`.
 
 Prerequisites: Node.js (`>=18`) and the `playwright` npm package with Chromium installed.
 
+### Setup
+
+Run from the repository root on a fresh checkout (`npm ci` installs dependencies using `package-lock.json`, and the Playwright command installs Chromium):
+
+```bash
+npm ci
+npx playwright install chromium
+```
+
 Run from the repository root:
 
 ```bash
