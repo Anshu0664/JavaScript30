@@ -392,6 +392,12 @@ async function runUnsupportedFlexboxCheck(browser, baseUrl, viewport) {
     const allParagraphsReadable = initial.panels.every((p) =>
       p.paragraphs.every((para) => para.visibleInDocument)
     );
+    const allNeutral = (snapshot) =>
+      snapshot.panels.every(
+        (p) =>
+          p.firstChildTransform === 'matrix(1, 0, 0, 1, 0, 0)' &&
+          p.lastChildTransform === 'matrix(1, 0, 0, 1, 0, 0)'
+      );
 
     const expected = {
       hasNoFlexboxClass: true,
@@ -402,11 +408,18 @@ async function runUnsupportedFlexboxCheck(browser, baseUrl, viewport) {
       horizontalOverflow: false,
       firstChildTransformInitial: 'matrix(1, 0, 0, 1, 0, 0)',
       lastChildTransformInitial: 'matrix(1, 0, 0, 1, 0, 0)',
+      allPanelsNeutralInitial: true,
       allParagraphsReadable: true,
       openClassAfterClick: true,
       openActiveAfterClick: true,
+      firstChildTransformOpen: 'matrix(1, 0, 0, 1, 0, 0)',
+      lastChildTransformOpen: 'matrix(1, 0, 0, 1, 0, 0)',
+      allPanelsNeutralOpen: true,
       openClassAfterSecondClick: false,
       openActiveAfterSecondClick: false,
+      firstChildTransformClosed: 'matrix(1, 0, 0, 1, 0, 0)',
+      lastChildTransformClosed: 'matrix(1, 0, 0, 1, 0, 0)',
+      allPanelsNeutralClosed: true,
       pageErrors: 0,
       consoleErrors: 0,
     };
@@ -420,11 +433,18 @@ async function runUnsupportedFlexboxCheck(browser, baseUrl, viewport) {
       horizontalOverflow: initial.horizontalOverflow || afterOpen.horizontalOverflow,
       firstChildTransformInitial: initial.panels[0].firstChildTransform,
       lastChildTransformInitial: initial.panels[0].lastChildTransform,
+      allPanelsNeutralInitial: allNeutral(initial),
       allParagraphsReadable,
       openClassAfterClick: afterOpen.panels[0].hasOpen,
       openActiveAfterClick: afterOpen.panels[0].hasOpenActive,
+      firstChildTransformOpen: afterOpen.panels[0].firstChildTransform,
+      lastChildTransformOpen: afterOpen.panels[0].lastChildTransform,
+      allPanelsNeutralOpen: allNeutral(afterOpen),
       openClassAfterSecondClick: afterClose.panels[0].hasOpen,
       openActiveAfterSecondClick: afterClose.panels[0].hasOpenActive,
+      firstChildTransformClosed: afterClose.panels[0].firstChildTransform,
+      lastChildTransformClosed: afterClose.panels[0].lastChildTransform,
+      allPanelsNeutralClosed: allNeutral(afterClose),
       pageErrors: pageErrors.length,
       consoleErrors: consoleErrors.length,
     };

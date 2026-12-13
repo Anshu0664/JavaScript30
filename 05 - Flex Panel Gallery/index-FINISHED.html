@@ -157,7 +157,9 @@
     }
 
     html.no-flexbox .panel > *:first-child,
-    html.no-flexbox .panel > *:last-child {
+    html.no-flexbox .panel > *:last-child,
+    html.no-flexbox .panel.open-active > *:first-child,
+    html.no-flexbox .panel.open-active > *:last-child {
       transform: translateY(0);
     }
 
