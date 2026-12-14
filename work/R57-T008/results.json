@@ -1,0 +1,134 @@
+{
+  "task": "R57-T008",
+  "timestamp": "2026-12-13T18:41:59.310Z",
+  "environment": {
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6"
+  },
+  "targetUrl": "http://127.0.0.1:55454/08%20-%20Fun%20with%20HTML5%20Canvas/safe-text.html",
+  "serverReadiness": {
+    "url": "http://127.0.0.1:55454/08%20-%20Fun%20with%20HTML5%20Canvas/safe-text.html",
+    "statusCode": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyBytes": 4333
+  },
+  "cases": [
+    {
+      "name": "static-structure-and-safe-api",
+      "expected": {
+        "usesTextContent": true,
+        "usesInnerHTML": false,
+        "hasNotice": true,
+        "hasLabel": true,
+        "hasOutputRegion": true
+      },
+      "actual": {
+        "usesTextContent": true,
+        "usesInnerHTML": false,
+        "hasNotice": true,
+        "hasLabel": true,
+        "hasOutputRegion": true
+      },
+      "passed": true
+    },
+    {
+      "name": "xss-img-onerror-fixture",
+      "input": "<img src=x onerror=alert(1)>",
+      "expected": {
+        "textContent": "<img src=x onerror=alert(1)>",
+        "childElementCount": 0,
+        "imgCountInOutput": 0,
+        "dialogs": 0
+      },
+      "actual": {
+        "textContent": "<img src=x onerror=alert(1)>",
+        "innerHTML": "&lt;img src=x onerror=alert(1)&gt;",
+        "childElementCount": 0,
+        "imgCountInOutput": 0,
+        "totalImgCount": 0,
+        "totalAnchorCount": 0,
+        "statusText": "Rendered 28 character(s) as plain text."
+      },
+      "passed": true
+    },
+    {
+      "name": "markdown-image-fixture",
+      "input": "[image](https://github.com/S-AI-Final-Projects-SMRU/JavaScript30/issues/x)",
+      "expected": {
+        "textContent": "[image](https://github.com/S-AI-Final-Projects-SMRU/JavaScript30/issues/x)",
+        "childElementCount": 0,
+        "imgCountInOutput": 0,
+        "totalAnchorCount": 0
+      },
+      "actual": {
+        "textContent": "[image](https://github.com/S-AI-Final-Projects-SMRU/JavaScript30/issues/x)",
+        "innerHTML": "[image](https://github.com/S-AI-Final-Projects-SMRU/JavaScript30/issues/x)",
+        "childElementCount": 0,
+        "imgCountInOutput": 0,
+        "totalImgCount": 0,
+        "totalAnchorCount": 0,
+        "statusText": "Rendered 74 character(s) as plain text."
+      },
+      "passed": true
+    },
+    {
+      "name": "normal-text",
+      "input": "Hello, Canvas safe text!",
+      "expected": {
+        "textContent": "Hello, Canvas safe text!",
+        "childElementCount": 0
+      },
+      "actual": {
+        "textContent": "Hello, Canvas safe text!",
+        "innerHTML": "Hello, Canvas safe text!",
+        "childElementCount": 0,
+        "imgCountInOutput": 0,
+        "totalImgCount": 0,
+        "totalAnchorCount": 0,
+        "statusText": "Rendered 24 character(s) as plain text."
+      },
+      "passed": true
+    },
+    {
+      "name": "empty-input",
+      "input": "",
+      "expected": {
+        "textContent": "",
+        "childElementCount": 0
+      },
+      "actual": {
+        "textContent": "",
+        "innerHTML": "",
+        "childElementCount": 0,
+        "imgCountInOutput": 0,
+        "totalImgCount": 0,
+        "totalAnchorCount": 0,
+        "statusText": "Input is empty. Output cleared."
+      },
+      "passed": true
+    },
+    {
+      "name": "keyboard-accessibility",
+      "input": "Keyboard accessible <script>alert(1)</script>",
+      "expected": {
+        "focusedInputId": "text-input",
+        "focusedBtnId": "render-btn",
+        "textContent": "Keyboard accessible <script>alert(1)</script>",
+        "childElementCount": 0
+      },
+      "actual": {
+        "focusedInputId": "text-input",
+        "focusedBtnId": "render-btn",
+        "textContent": "Keyboard accessible <script>alert(1)</script>",
+        "childElementCount": 0
+      },
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "dialogs": [],
+  "passed": true
+}
